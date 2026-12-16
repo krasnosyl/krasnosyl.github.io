@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новини — Красносільський ліцей</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/uk_UA/sdk.js#xfbml=1&version=v21.0"></script>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" aria-hidden="true">КЛ</div>
+        <div class="brand-text">
+          <span class="brand-title">Красносільський ліцей</span>
+          <span class="brand-subtitle">Офіційний інформаційний портал закладу освіти</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="a11y-toggle" class="btn-outline" aria-pressed="false">
+          👁 Версія для слабкозорих
+        </button>
+        <button type="button" id="menu-toggle" class="btn-outline mobile-only" aria-expanded="false">
+          ☰ Меню
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
+      <div class="container">
+        <ul id="nav-list" class="nav-list"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <section class="card news-header-card">
+      <div class="news-toolbar">
+        <div>
+          <h1 style="margin: 0 0 6px; font-size: 1.5rem;">Новини та події ліцею</h1>
+          <p class="muted" style="margin: 0;">Офіційні публікації зі сторінки закладу у Facebook (<span id="news-count">0</span>)</p>
+        </div>
+
+        <div class="news-controls">
+          <label for="news-sort" class="sr-only">Сортування новин</label>
+          <select id="news-sort" class="news-select">
+            <option value="newest">Спочатку новіші</option>
+            <option value="oldest">Спочатку старіші</option>
+          </select>
+          <a href="https://www.facebook.com/krasnosyl" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Сторінка у Facebook ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="news-grid" class="news-grid" aria-live="polite">
+      <p class="muted">Завантаження новин...</p>
+    </section>
+
+    <div id="news-pagination" class="news-pagination" hidden>
+      <button type="button" id="load-more-news" class="btn-outline">Показати ще новини</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year"></span> Красносільський ліцей. Усі права захищено.</p>
+      <p class="muted">Інформаційна відкритість відповідно до ст. 30 Закону України «Про освіту»</p>
+    </div>
+  </footer>
+
+  <script src="news-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
