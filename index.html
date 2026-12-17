@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Красносільський ліцей — Офіційний сайт</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/uk_UA/sdk.js#xfbml=1&version=v21.0"></script>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo.jpg" alt="Логотип Красносільського ліцею" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-title">Красносільський ліцей</span>
+          <span class="brand-subtitle">Офіційний інформаційний портал закладу освіти</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="a11y-toggle" class="btn-outline" aria-pressed="false">
+          👁 Версія для слабкозорих
+        </button>
+        <button type="button" id="menu-toggle" class="btn-outline mobile-only" aria-expanded="false">
+          ☰ Меню
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
+      <div class="container">
+        <ul id="nav-list" class="nav-list"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-banner" aria-label="Головний банер ліцею">
+      <img src="images/hero-lyceum.jpg" alt="Фасад Красносільського ліцею" class="hero-bg">
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <h1>Красносільський ліцей</h1>
+          <p>Володимирецької селищної ради</p>
+          <a href="news.html" class="hero-btn">Останні новини →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <div class="primary-col">
+        <section class="card" id="passport">
+          <h2>Паспорт закладу освіти</h2>
+          <div class="table-wrap">
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <td>Повне найменування</td>
+                  <td>Красносільський ліцей Володимирецької селищної ради</td>
+                </tr>
+                <tr>
+                  <td>Скорочена назва</td>
+                  <td>Красносільський ліцей</td>
+                </tr>
+                <tr>
+                  <td>Код закладу в ЄДЕБО</td>
+                  <td>137543</td>
+                </tr>
+                <tr>
+                  <td>Код ЄДРПОУ</td>
+                  <td>22552935</td>
+                </tr>
+                <tr>
+                  <td>Тип закладу</td>
+                  <td>Ліцей</td>
+                </tr>
+                <tr>
+                  <td>Форма власності</td>
+                  <td>Комунальна</td>
+                </tr>
+                <tr>
+                  <td>Орган управління</td>
+                  <td>Управління соціально-культурної сфери Володимирецької селищної ради</td>
+                </tr>
+                <tr>
+                  <td>Керівник закладу</td>
+                  <td>Дуляницький Валерій Олександрович</td>
+                </tr>
+                <tr>
+                  <td>Юридична адреса</td>
+                  <td>Рівненська обл., Вараський р-н, с. Красносілля, вулиця Центральна, 24</td>
+                </tr>
+                <tr>
+                  <td>Мова освітнього процесу</td>
+                  <td>Українська</td>
+                </tr>
+                <tr>
+                  <td>Рівні освіти</td>
+                  <td>Початкова (1–4 кл.), базова середня (5–9 кл.), профільна середня (10–11 кл.)</td>
+                </tr>
+                <tr>
+                  <td>Режим роботи</td>
+                  <td>5-денний робочий тиждень (Пн–Пт: 08:00 – 16:30)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="features">
+          <h2>Умови навчання та сервіси</h2>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">🚌</div>
+              <h3>Шкільний автобус</h3>
+              <p>Підвезення учнів з навколишніх сіл за затвердженими маршрутами.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">🏥</div>
+              <h3>Медичний кабінет</h3>
+              <p>Постійний супровід медичного працівника та профілактичні огляди.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon" aria-hidden="true">🛡️</div>
+              <h3>Безпечний простір</h3>
+              <p>Облаштоване укриття, психологічна підтримка та комфортні умови.</p>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Швидкі посилання</h3>
+          <div class="quick-links-grid">
+            <a href="#" class="quick-link">
+              <span>📅 Розклад уроків і дзвінків</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#" class="quick-link">
+              <span>🎓 Вступ до ліцею</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#" class="quick-link">
+              <span>🍽 Харчування учнів</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#" class="quick-link">
+              <span>💻 Дистанційне навчання</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#" class="quick-link">
+              <span>🤝 Протидія булінгу</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="transparency.html" class="quick-link">
+              <span>📂 Прозорість та документи</span>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="card" id="resources">
+          <h2>Корисні освітні ресурси</h2>
+          <div class="resources-grid">
+            <a href="https://mon.gov.ua/" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <span class="resource-title">МОН України ↗</span>
+              <span class="resource-desc">Міністерство освіти і науки України</span>
+            </a>
+            <a href="https://nus.org.ua/" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <span class="resource-title">НУШ ↗</span>
+              <span class="resource-desc">Нова українська школа — новини та матеріали</span>
+            </a>
+            <a href="https://lms.e-school.net.ua/" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <span class="resource-title">Всеукраїнська школа онлайн ↗</span>
+              <span class="resource-desc">Відеоуроки, тести та конспекти для 5–11 класів</span>
+            </a>
+            <a href="https://testportal.gov.ua/" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <span class="resource-title">УЦОЯО (НМТ / ЗНО) ↗</span>
+              <span class="resource-desc">Офіційна інформація про вступні випробування</span>
+            </a>
+            <a href="https://mriia.gov.ua/" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <span class="resource-title">Мрія ↗</span>
+              <span class="resource-desc">Освітній застосунок і електронний журнал</span>
+            </a>
+            <a href="https://lib.imzo.gov.ua/" target="_blank" rel="noopener noreferrer" class="resource-item">
+              <span class="resource-title">Електронні підручники ↗</span>
+              <span class="resource-desc">Офіційна бібліотека підручників ІМЗО</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar-col">
+        <section class="card fb-card">
+          <h2>Ми у Facebook</h2>
+          <div class="fb-page"
+               data-href="https://www.facebook.com/krasnosyl"
+               data-tabs=""
+               data-width="350"
+               data-height=""
+               data-small-header="false"
+               data-adapt-container-width="true"
+               data-hide-cover="false"
+               data-show-facepile="false">
+            <blockquote cite="https://www.facebook.com/krasnosyl" class="fb-xfbml-parse-ignore">
+              <a href="https://www.facebook.com/krasnosyl">Красносільський ліцей</a>
+            </blockquote>
+          </div>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <a href="news.html" class="btn-primary" style="text-align: center;">
+              Стрічка новин на сайті →
+            </a>
+            <a href="https://www.facebook.com/krasnosyl" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-align: center;">
+              Перейти у Facebook ↗
+            </a>
+          </div>
+        </section>
+
+        <section class="card" id="contacts">
+          <h2>Контакти та графік</h2>
+          <ul class="contact-list">
+            <li>
+              <strong>Адреса:</strong><br>
+              с. Красносілля, Вараський р-н, Рівненська обл., вул. Центральна, 24
+            </li>
+            <li>
+              <strong>Графік роботи:</strong><br>
+              Пн–Пт: 08:00 – 16:30<br>
+              <span class="muted">Сб–Нд: вихідні</span>
+            </li>
+            <li>
+              <strong>E-mail:</strong><br>
+              <a href="mailto:krasnosyl@ukr.net">krasnosyl@ukr.net</a>
+            </li>
+          </ul>
+        </section>
+
+        <section id="latest-news-preview" class="card" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;">
+            <h2 style="margin: 0; border: none; padding: 0;">Свіжа публікація</h2>
+            <span id="latest-news-date" class="muted" style="font-size: 0.85rem;"></span>
+          </div>
+          <div id="latest-news-frame" class="fb-embed-responsive"></div>
+          <div id="latest-news-fallback" style="margin-top: 10px; text-align: right;"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card map-card" id="map">
+      <h2>Як нас знайти</h2>
+      <div class="map-wrap">
+        <iframe
+          title="Карта проїзду до Красносільського ліцею"
+          src="https://www.google.com/maps?q=Красносілля,вулиця+Центральна+24,Рівненська+область&output=embed"
+          width="100%"
+          height="320"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year"></span> Красносільський ліцей. Усі права захищено.</p>
+      <p class="muted">Інформаційна відкритість відповідно до ст. 30 Закону України «Про освіту»</p>
+    </div>
+  </footer>
+
+  <a href="#top" class="back-to-top" id="back-to-top" aria-label="Повернутися вгору" title="Вгору">↑</a>
+
+  <script src="news-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const btn = document.getElementById('back-to-top');
+      if (!btn) return;
+      window.addEventListener('scroll', function () {
+        btn.classList.toggle('visible', window.scrollY > 400);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
