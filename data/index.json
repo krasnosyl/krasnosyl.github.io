@@ -1,0 +1,546 @@
+{
+  "total_posts": 2771,
+  "years": {
+    "2026": {
+      "total": 382,
+      "months": {
+        "12": {
+          "count": 38,
+          "file": "data/2026/12.json"
+        },
+        "11": {
+          "count": 56,
+          "file": "data/2026/11.json"
+        },
+        "10": {
+          "count": 34,
+          "file": "data/2026/10.json"
+        },
+        "09": {
+          "count": 29,
+          "file": "data/2026/09.json"
+        },
+        "08": {
+          "count": 2,
+          "file": "data/2026/08.json"
+        },
+        "07": {
+          "count": 2,
+          "file": "data/2026/07.json"
+        },
+        "06": {
+          "count": 14,
+          "file": "data/2026/06.json"
+        },
+        "05": {
+          "count": 56,
+          "file": "data/2026/05.json"
+        },
+        "04": {
+          "count": 27,
+          "file": "data/2026/04.json"
+        },
+        "03": {
+          "count": 52,
+          "file": "data/2026/03.json"
+        },
+        "02": {
+          "count": 46,
+          "file": "data/2026/02.json"
+        },
+        "01": {
+          "count": 26,
+          "file": "data/2026/01.json"
+        }
+      }
+    },
+    "2025": {
+      "total": 528,
+      "months": {
+        "12": {
+          "count": 54,
+          "file": "data/2025/12.json"
+        },
+        "11": {
+          "count": 73,
+          "file": "data/2025/11.json"
+        },
+        "10": {
+          "count": 43,
+          "file": "data/2025/10.json"
+        },
+        "09": {
+          "count": 18,
+          "file": "data/2025/09.json"
+        },
+        "08": {
+          "count": 4,
+          "file": "data/2025/08.json"
+        },
+        "07": {
+          "count": 4,
+          "file": "data/2025/07.json"
+        },
+        "06": {
+          "count": 12,
+          "file": "data/2025/06.json"
+        },
+        "05": {
+          "count": 85,
+          "file": "data/2025/05.json"
+        },
+        "04": {
+          "count": 59,
+          "file": "data/2025/04.json"
+        },
+        "03": {
+          "count": 64,
+          "file": "data/2025/03.json"
+        },
+        "02": {
+          "count": 85,
+          "file": "data/2025/02.json"
+        },
+        "01": {
+          "count": 27,
+          "file": "data/2025/01.json"
+        }
+      }
+    },
+    "2024": {
+      "total": 537,
+      "months": {
+        "12": {
+          "count": 57,
+          "file": "data/2024/12.json"
+        },
+        "11": {
+          "count": 55,
+          "file": "data/2024/11.json"
+        },
+        "10": {
+          "count": 43,
+          "file": "data/2024/10.json"
+        },
+        "09": {
+          "count": 34,
+          "file": "data/2024/09.json"
+        },
+        "08": {
+          "count": 11,
+          "file": "data/2024/08.json"
+        },
+        "07": {
+          "count": 7,
+          "file": "data/2024/07.json"
+        },
+        "06": {
+          "count": 32,
+          "file": "data/2024/06.json"
+        },
+        "05": {
+          "count": 94,
+          "file": "data/2024/05.json"
+        },
+        "04": {
+          "count": 56,
+          "file": "data/2024/04.json"
+        },
+        "03": {
+          "count": 86,
+          "file": "data/2024/03.json"
+        },
+        "02": {
+          "count": 25,
+          "file": "data/2024/02.json"
+        },
+        "01": {
+          "count": 37,
+          "file": "data/2024/01.json"
+        }
+      }
+    },
+    "2023": {
+      "total": 524,
+      "months": {
+        "12": {
+          "count": 67,
+          "file": "data/2023/12.json"
+        },
+        "11": {
+          "count": 57,
+          "file": "data/2023/11.json"
+        },
+        "10": {
+          "count": 44,
+          "file": "data/2023/10.json"
+        },
+        "09": {
+          "count": 43,
+          "file": "data/2023/09.json"
+        },
+        "08": {
+          "count": 7,
+          "file": "data/2023/08.json"
+        },
+        "07": {
+          "count": 2,
+          "file": "data/2023/07.json"
+        },
+        "06": {
+          "count": 13,
+          "file": "data/2023/06.json"
+        },
+        "05": {
+          "count": 79,
+          "file": "data/2023/05.json"
+        },
+        "04": {
+          "count": 41,
+          "file": "data/2023/04.json"
+        },
+        "03": {
+          "count": 68,
+          "file": "data/2023/03.json"
+        },
+        "02": {
+          "count": 61,
+          "file": "data/2023/02.json"
+        },
+        "01": {
+          "count": 42,
+          "file": "data/2023/01.json"
+        }
+      }
+    },
+    "2022": {
+      "total": 282,
+      "months": {
+        "12": {
+          "count": 39,
+          "file": "data/2022/12.json"
+        },
+        "11": {
+          "count": 49,
+          "file": "data/2022/11.json"
+        },
+        "10": {
+          "count": 31,
+          "file": "data/2022/10.json"
+        },
+        "09": {
+          "count": 28,
+          "file": "data/2022/09.json"
+        },
+        "08": {
+          "count": 5,
+          "file": "data/2022/08.json"
+        },
+        "07": {
+          "count": 2,
+          "file": "data/2022/07.json"
+        },
+        "06": {
+          "count": 30,
+          "file": "data/2022/06.json"
+        },
+        "05": {
+          "count": 42,
+          "file": "data/2022/05.json"
+        },
+        "04": {
+          "count": 20,
+          "file": "data/2022/04.json"
+        },
+        "03": {
+          "count": 4,
+          "file": "data/2022/03.json"
+        },
+        "02": {
+          "count": 14,
+          "file": "data/2022/02.json"
+        },
+        "01": {
+          "count": 18,
+          "file": "data/2022/01.json"
+        }
+      }
+    },
+    "2021": {
+      "total": 214,
+      "months": {
+        "12": {
+          "count": 66,
+          "file": "data/2021/12.json"
+        },
+        "11": {
+          "count": 32,
+          "file": "data/2021/11.json"
+        },
+        "10": {
+          "count": 24,
+          "file": "data/2021/10.json"
+        },
+        "09": {
+          "count": 12,
+          "file": "data/2021/09.json"
+        },
+        "08": {
+          "count": 3,
+          "file": "data/2021/08.json"
+        },
+        "07": {
+          "count": 1,
+          "file": "data/2021/07.json"
+        },
+        "06": {
+          "count": 9,
+          "file": "data/2021/06.json"
+        },
+        "05": {
+          "count": 21,
+          "file": "data/2021/05.json"
+        },
+        "04": {
+          "count": 10,
+          "file": "data/2021/04.json"
+        },
+        "03": {
+          "count": 15,
+          "file": "data/2021/03.json"
+        },
+        "02": {
+          "count": 13,
+          "file": "data/2021/02.json"
+        },
+        "01": {
+          "count": 8,
+          "file": "data/2021/01.json"
+        }
+      }
+    },
+    "2020": {
+      "total": 72,
+      "months": {
+        "12": {
+          "count": 11,
+          "file": "data/2020/12.json"
+        },
+        "11": {
+          "count": 5,
+          "file": "data/2020/11.json"
+        },
+        "10": {
+          "count": 10,
+          "file": "data/2020/10.json"
+        },
+        "09": {
+          "count": 3,
+          "file": "data/2020/09.json"
+        },
+        "08": {
+          "count": 5,
+          "file": "data/2020/08.json"
+        },
+        "06": {
+          "count": 3,
+          "file": "data/2020/06.json"
+        },
+        "05": {
+          "count": 5,
+          "file": "data/2020/05.json"
+        },
+        "04": {
+          "count": 4,
+          "file": "data/2020/04.json"
+        },
+        "03": {
+          "count": 14,
+          "file": "data/2020/03.json"
+        },
+        "02": {
+          "count": 6,
+          "file": "data/2020/02.json"
+        },
+        "01": {
+          "count": 6,
+          "file": "data/2020/01.json"
+        }
+      }
+    },
+    "2019": {
+      "total": 104,
+      "months": {
+        "12": {
+          "count": 5,
+          "file": "data/2019/12.json"
+        },
+        "11": {
+          "count": 15,
+          "file": "data/2019/11.json"
+        },
+        "10": {
+          "count": 10,
+          "file": "data/2019/10.json"
+        },
+        "09": {
+          "count": 6,
+          "file": "data/2019/09.json"
+        },
+        "08": {
+          "count": 2,
+          "file": "data/2019/08.json"
+        },
+        "06": {
+          "count": 14,
+          "file": "data/2019/06.json"
+        },
+        "05": {
+          "count": 17,
+          "file": "data/2019/05.json"
+        },
+        "04": {
+          "count": 8,
+          "file": "data/2019/04.json"
+        },
+        "03": {
+          "count": 5,
+          "file": "data/2019/03.json"
+        },
+        "02": {
+          "count": 12,
+          "file": "data/2019/02.json"
+        },
+        "01": {
+          "count": 10,
+          "file": "data/2019/01.json"
+        }
+      }
+    },
+    "2018": {
+      "total": 90,
+      "months": {
+        "12": {
+          "count": 9,
+          "file": "data/2018/12.json"
+        },
+        "11": {
+          "count": 11,
+          "file": "data/2018/11.json"
+        },
+        "10": {
+          "count": 5,
+          "file": "data/2018/10.json"
+        },
+        "09": {
+          "count": 6,
+          "file": "data/2018/09.json"
+        },
+        "08": {
+          "count": 1,
+          "file": "data/2018/08.json"
+        },
+        "07": {
+          "count": 1,
+          "file": "data/2018/07.json"
+        },
+        "06": {
+          "count": 10,
+          "file": "data/2018/06.json"
+        },
+        "05": {
+          "count": 14,
+          "file": "data/2018/05.json"
+        },
+        "04": {
+          "count": 7,
+          "file": "data/2018/04.json"
+        },
+        "03": {
+          "count": 12,
+          "file": "data/2018/03.json"
+        },
+        "02": {
+          "count": 8,
+          "file": "data/2018/02.json"
+        },
+        "01": {
+          "count": 6,
+          "file": "data/2018/01.json"
+        }
+      }
+    },
+    "2017": {
+      "total": 32,
+      "months": {
+        "12": {
+          "count": 6,
+          "file": "data/2017/12.json"
+        },
+        "11": {
+          "count": 5,
+          "file": "data/2017/11.json"
+        },
+        "10": {
+          "count": 6,
+          "file": "data/2017/10.json"
+        },
+        "09": {
+          "count": 4,
+          "file": "data/2017/09.json"
+        },
+        "08": {
+          "count": 6,
+          "file": "data/2017/08.json"
+        },
+        "07": {
+          "count": 1,
+          "file": "data/2017/07.json"
+        },
+        "05": {
+          "count": 4,
+          "file": "data/2017/05.json"
+        }
+      }
+    },
+    "2016": {
+      "total": 2,
+      "months": {
+        "11": {
+          "count": 1,
+          "file": "data/2016/11.json"
+        },
+        "09": {
+          "count": 1,
+          "file": "data/2016/09.json"
+        }
+      }
+    },
+    "2015": {
+      "total": 2,
+      "months": {
+        "10": {
+          "count": 1,
+          "file": "data/2015/10.json"
+        },
+        "04": {
+          "count": 1,
+          "file": "data/2015/04.json"
+        }
+      }
+    },
+    "2014": {
+      "total": 2,
+      "months": {
+        "09": {
+          "count": 1,
+          "file": "data/2014/09.json"
+        },
+        "08": {
+          "count": 1,
+          "file": "data/2014/08.json"
+        }
+      }
+    }
+  }
+}
