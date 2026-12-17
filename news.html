@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новини та події ліцею</title>
+  <style>
+    :root {
+      --bg: #eef4fa;
+      --card: #ffffff;
+      --text: #1c2434;
+      --muted: #64748b;
+      --primary: #1e4682;
+      --primary-hover: #163566;
+      --link: #1d5ba6;
+      --border: #dce5f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Верхня панель */
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(30, 70, 130, 0.04);
+    }
+
+    .header-title h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    .header-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-select {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .fb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .fb-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Панель вибору року та місяця */
+    .archive-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .archive-bar label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Сітка новин у 2 колонки */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Картка новини */
+    .news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(30, 70, 130, 0.04);
+    }
+
+    .news-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid #eef2f6;
+      font-size: 0.88rem;
+    }
+
+    .news-date {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .news-origin {
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .news-origin:hover {
+      text-decoration: underline;
+    }
+
+    /* Внутрішній вміст картки */
+    .post-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .author-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .author-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      object-fit: cover;
+    }
+
+    .author-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .author-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .fb-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1877f2;
+      color: #fff;
+      font-weight: 800;
+      font-family: Arial, sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .post-text {
+      margin: 0;
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-text.collapsed {
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-more {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--link);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    .post-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .post-links a {
+      font-size: 0.88rem;
+      color: var(--link);
+      word-break: break-all;
+      text-decoration: none;
+    }
+
+    .post-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Сітка фото */
+    .post-media {
+      display: grid;
+      gap: 4px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: auto;
+    }
+
+    .post-media.count-1 { grid-template-columns: 1fr; }
+    .post-media.count-2,
+    .post-media.count-3,
+    .post-media.count-4 { grid-template-columns: repeat(2, 1fr); }
+
+    .post-media img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background: #f1f5f9;
+    }
+
+    .post-media.count-1 img {
+      height: 300px;
+    }
+
+    .status-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Шапка -->
+    <header class="header-card">
+      <div class="header-title">
+        <h1>Новини та події ліцею</h1>
+        <p id="subtitle">Офіційні публікації зі сторінки закладу у Facebook</p>
+      </div>
+      <div class="header-actions">
+        <select id="sort-select" class="sort-select">
+          <option value="newest">Спочатку новіші</option>
+          <option value="oldest">Спочатку старіші</option>
+        </select>
+        <a
+          class="fb-btn"
+          href="https://www.facebook.com/krasnosyl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Сторінка у Facebook ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Компактний вибір року і місяця з data/index.json -->
+    <section class="archive-bar">
+      <label for="year-select">Рік:</label>
+      <select id="year-select" class="sort-select"></select>
+
+      <label for="month-select">Місяць:</label>
+      <select id="month-select" class="sort-select"></select>
+    </section>
+
+    <!-- Сітка новин -->
+    <main class="news-grid" id="news-grid">
+      <div class="status-msg">Завантаження новин...</div>
+    </main>
+  </div>
+
+  <script>
+    const MONTH_NAMES = {
+      "01": "Січень", "02": "Лютий", "03": "Березень", "04": "Квітень",
+      "05": "Травень", "06": "Червень", "07": "Липень", "08": "Серпень",
+      "09": "Вересень", "10": "Жовтень", "11": "Листопад", "12": "Грудень"
+    };
+
+    const subtitleEl = document.getElementById("subtitle");
+    const yearSelect = document.getElementById("year-select");
+    const monthSelect = document.getElementById("month-select");
+    const sortSelect = document.getElementById("sort-select");
+    const newsGrid = document.getElementById("news-grid");
+
+    let indexData = null;
+    let currentPosts = [];
+
+    async function init() {
+      try {
+        const res = await fetch("data/index.json");
+        if (!res.ok) throw new Error("Не знайдено data/index.json");
+        indexData = await res.json();
+
+        const years = Object.keys(indexData.years).sort((a, b) => b.localeCompare(a));
+        years.forEach((y) => {
+          const opt = document.createElement("option");
+          opt.value = y;
+          opt.textContent = `${y} (${indexData.years[y].total})`;
+          yearSelect.appendChild(opt);
+        });
+
+        yearSelect.addEventListener("change", () => {
+          fillMonths(yearSelect.value);
+          loadSelectedMonth();
+        });
+        monthSelect.addEventListener("change", loadSelectedMonth);
+        sortSelect.addEventListener("change", renderPosts);
+
+        fillMonths(years[0]);
+        loadSelectedMonth();
+      } catch (err) {
+        newsGrid.innerHTML = `<div class="status-msg">Помилка: ${err.message}</div>`;
+      }
+    }
+
+    function fillMonths(year) {
+      monthSelect.innerHTML = "";
+      const months = Object.keys(indexData.years[year].months).sort((a, b) => b.localeCompare(a));
+      months.forEach((m) => {
+        const info = indexData.years[year].months[m];
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = `${MONTH_NAMES[m] || m} (${info.count})`;
+        monthSelect.appendChild(opt);
+      });
+    }
+
+    async function loadSelectedMonth() {
+      const year = yearSelect.value;
+      const month = monthSelect.value;
+      const file = indexData.years[year].months[month].file;
+
+      newsGrid.innerHTML = `<div class="status-msg">Завантаження...</div>`;
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error(`Не вдалося відкрити ${file}`);
+        currentPosts = await res.json();
+        subtitleEl.textContent = `Офіційні публікації зі сторінки закладу у Facebook (${currentPosts.length} за ${MONTH_NAMES[month] || month} ${year})`;
+        renderPosts();
+      } catch (err) {
+        newsGrid.innerHTML = `<div class="status-msg">Помилка: ${err.message}</div>`;
+      }
+    }
+
+    function renderPosts() {
+      newsGrid.innerHTML = "";
+      const order = sortSelect.value;
+      const sorted = [...currentPosts].sort((a, b) =>
+        order === "newest" ? (b.id || 0) - (a.id || 0) : (a.id || 0) - (b.id || 0)
+      );
+
+      if (!sorted.length) {
+        newsGrid.innerHTML = `<div class="status-msg">За цей місяць публікацій немає.</div>`;
+        return;
+      }
+
+      sorted.forEach((post) => {
+        const card = document.createElement("article");
+        card.className = "news-card";
+
+        // Верхній рядок: дата + посилання
+        const shortDate = (post.date || "").split(" ")[0];
+        const fbLink = post.links && post.links[0] ? post.links[0] : "https://www.facebook.com/krasnosyl";
+
+        const top = document.createElement("div");
+        top.className = "news-card-top";
+        top.innerHTML = `
+          <span class="news-date">📅 ${shortDate}</span>
+          <a class="news-origin" href="${fbLink}" target="_blank" rel="noopener noreferrer">Оригінал у Facebook ↗</a>
+        `;
+        card.appendChild(top);
+
+        // Тіло картки
+        const body = document.createElement("div");
+        body.className = "post-body";
+
+        body.innerHTML = `
+          <div class="post-author">
+            <div class="author-left">
+              <img class="author-avatar" src="images/logo.jpg" alt="Логотип" onerror="this.style.visibility='hidden'">
+              <div>
+                <div class="author-name">Красносільський ліцей</div>
+                <div class="author-sub">${post.date || ""}</div>
+              </div>
+            </div>
+            <span class="fb-circle">f</span>
+          </div>
+        `;
+
+        // Текст + кнопка "Бачити більше"
+        if (post.text) {
+          const textEl = document.createElement("p");
+          const isLong = post.text.length > 260;
+          textEl.className = "post-text" + (isLong ? " collapsed" : "");
+          textEl.textContent = post.text;
+          body.appendChild(textEl);
+
+          if (isLong) {
+            const btn = document.createElement("button");
+            btn.className = "read-more";
+            btn.textContent = "Бачити більше";
+            btn.onclick = () => {
+              const collapsed = textEl.classList.toggle("collapsed");
+              btn.textContent = collapsed ? "Бачити більше" : "Згорнути";
+            };
+            body.appendChild(btn);
+          }
+        }
+
+        // Додаткові посилання, якщо є
+        if (post.links && post.links.length) {
+          const linksDiv = document.createElement("div");
+          linksDiv.className = "post-links";
+          post.links.forEach((url) => {
+            const a = document.createElement("a");
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = url;
+            linksDiv.appendChild(a);
+          });
+          body.appendChild(linksDiv);
+        }
+
+        // Фотоколаж (до 4 фото)
+        if (post.media && post.media.length) {
+          const shown = post.media.slice(0, 4);
+          const mediaDiv = document.createElement("div");
+          mediaDiv.className = `post-media count-${shown.length}`;
+          shown.forEach((src) => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.loading = "lazy";
+            img.alt = "Фото допису";
+            img.onerror = () => img.remove();
+            mediaDiv.appendChild(img);
+          });
+          body.appendChild(mediaDiv);
+        }
+
+        card.appendChild(body);
+        newsGrid.appendChild(card);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
