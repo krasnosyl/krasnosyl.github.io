@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Новини та події ліцею</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <style>
     :root {
       --bg: #eef4fa;
@@ -17,6 +18,7 @@
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -29,7 +31,7 @@
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 64px;
     }
 
     /* Верхня панель */
@@ -74,6 +76,26 @@
       color: var(--text);
       font-size: 0.9rem;
       cursor: pointer;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-home:hover {
+      background: var(--primary);
+      color: #fff;
     }
 
     .fb-btn {
@@ -344,9 +366,43 @@
       padding: 36px 16px;
       color: var(--muted);
     }
+
+    /* Кнопка "Вгору" */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(30, 70, 130, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background 0.15s;
+      z-index: 100;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--primary-hover);
+    }
   </style>
 </head>
-<body>
+<body id="top">
   <div class="container">
     <!-- Шапка -->
     <header class="header-card">
@@ -355,6 +411,7 @@
         <p id="subtitle">Офіційні публікації зі сторінки закладу у Facebook</p>
       </div>
       <div class="header-actions">
+        <a href="index.html" class="btn-home">← На головну</a>
         <select id="sort-select" class="sort-select">
           <option value="newest">Спочатку новіші</option>
           <option value="oldest">Спочатку старіші</option>
@@ -385,6 +442,9 @@
     </main>
   </div>
 
+  <!-- Кнопка вгору -->
+  <a href="#top" class="back-to-top" id="back-to-top" aria-label="Повернутися вгору" title="Вгору">↑</a>
+
   <script>
     const MONTH_NAMES = {
       "01": "Січень", "02": "Лютий", "03": "Березень", "04": "Квітень",
@@ -397,9 +457,14 @@
     const monthSelect = document.getElementById("month-select");
     const sortSelect = document.getElementById("sort-select");
     const newsGrid = document.getElementById("news-grid");
+    const backToTopBtn = document.getElementById("back-to-top");
 
     let indexData = null;
     let currentPosts = [];
+
+    window.addEventListener("scroll", () => {
+      backToTopBtn.classList.toggle("visible", window.scrollY > 400);
+    }, { passive: true });
 
     function getYouTubeId(url) {
       const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
@@ -412,7 +477,11 @@
         if (!res.ok) throw new Error("Не знайдено data/index.json");
         indexData = await res.json();
 
-        const years = Object.keys(indexData.years).sort((a, b) => b.localeCompare(a));
+        // Ховаємо роки, де менше ніж 5 публікацій (наприклад, 2014–2016 по 2 новини)
+        const years = Object.keys(indexData.years)
+          .filter((y) => (indexData.years[y].total || 0) >= 5)
+          .sort((a, b) => b.localeCompare(a));
+
         years.forEach((y) => {
           const opt = document.createElement("option");
           opt.value = y;
@@ -476,7 +545,6 @@
       }
 
       sorted.forEach((post) => {
-        // Пропускаємо повністю порожні картки
         if (!post.text && (!post.links || !post.links.length) && (!post.media || !post.media.length)) {
           return;
         }
@@ -484,7 +552,6 @@
         const card = document.createElement("article");
         card.className = "news-card";
 
-        // Верхній рядок: дата + посилання
         const shortDate = (post.date || "").split(" ")[0];
         const fbLink = post.links && post.links[0] ? post.links[0] : "https://www.facebook.com/krasnosyl";
 
@@ -496,7 +563,6 @@
         `;
         card.appendChild(top);
 
-        // Тіло картки
         const body = document.createElement("div");
         body.className = "post-body";
 
@@ -513,7 +579,6 @@
           </div>
         `;
 
-        // Текст + кнопка "Бачити більше"
         if (post.text) {
           const textEl = document.createElement("p");
           const isLong = post.text.length > 260;
@@ -533,7 +598,6 @@
           }
         }
 
-        // Посилання + YouTube прев'ю (якщо немає власних фото)
         if (post.links && post.links.length) {
           const linksDiv = document.createElement("div");
           linksDiv.className = "post-links";
@@ -565,7 +629,6 @@
           body.appendChild(linksDiv);
         }
 
-        // Фотоколаж (до 4 фото, шлях images/posts/)
         if (post.media && post.media.length) {
           const shown = post.media.slice(0, 4);
           const mediaDiv = document.createElement("div");
