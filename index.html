@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Красносільський ліцей — Офіційний сайт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <div id="fb-root"></div>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/uk_UA/sdk.js#xfbml=1&version=v21.0"></script>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo" aria-hidden="true">КЛ</div>
+        <div class="brand-text">
+          <span class="brand-title">Красносільський ліцей</span>
+          <span class="brand-subtitle">Офіційний інформаційний портал закладу освіти</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" id="a11y-toggle" class="btn-outline" aria-pressed="false">
+          👁 Версія для слабкозорих
+        </button>
+        <button type="button" id="menu-toggle" class="btn-outline mobile-only" aria-expanded="false">
+          ☰ Меню
+        </button>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
+      <div class="container">
+        <ul id="nav-list" class="nav-list"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero-banner" aria-label="Головний банер ліцею">
+      <img src="images/hero-lyceum.jpg" alt="Фасад Красносільського ліцею" class="hero-bg">
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <h1>Красносільський ліцей</h1>
+          <p>Володимирецької селищної ради</p>
+          <a href="news.html" class="hero-btn">Останні новини →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout-grid">
+      <div class="primary-col">
+        <section class="card" id="passport">
+          <h2>Паспорт закладу освіти</h2>
+          <div class="table-wrap">
+            <table class="info-table">
+              <tbody id="passport-body">
+                <tr><td colspan="2" class="muted">Завантаження інформації...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="transparency">
+          <div class="section-head">
+            <h2>Прозорість та інформаційна відкритість</h2>
+            <div class="search-box">
+              <label for="doc-search" class="sr-only">Пошук документів</label>
+              <input type="search" id="doc-search" placeholder="Пошук за назвою або роком...">
+            </div>
+          </div>
+          <div id="docs-container">
+            <p class="muted">Завантаження переліку документів...</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar-col">
+        <section class="card fb-card">
+          <h2>Ми у Facebook</h2>
+          <div class="fb-page"
+               data-href="https://www.facebook.com/krasnosyl"
+               data-tabs=""
+               data-width="350"
+               data-height=""
+               data-small-header="false"
+               data-adapt-container-width="true"
+               data-hide-cover="false"
+               data-show-facepile="false">
+            <blockquote cite="https://www.facebook.com/krasnosyl" class="fb-xfbml-parse-ignore">
+              <a href="https://www.facebook.com/krasnosyl">Красносільський ліцей</a>
+            </blockquote>
+          </div>
+          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <a href="news.html" class="btn-primary" style="text-align: center;">
+              Стрічка новин на сайті →
+            </a>
+            <a href="https://www.facebook.com/krasnosyl" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-align: center;">
+              Перейти у Facebook ↗
+            </a>
+          </div>
+        </section>
+
+        <section id="latest-news-preview" class="card" hidden>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;">
+            <h2 style="margin: 0; border: none; padding: 0;">Свіжа публікація</h2>
+            <span id="latest-news-date" class="muted" style="font-size: 0.85rem;"></span>
+          </div>
+          <div id="latest-news-frame" class="fb-embed-responsive"></div>
+          <div id="latest-news-fallback" style="margin-top: 10px; text-align: right;"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year"></span> Красносільський ліцей. Усі права захищено.</p>
+      <p class="muted">Інформаційна відкритість відповідно до ст. 30 Закону України «Про освіту»</p>
+    </div>
+  </footer>
+
+  <script src="news-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
