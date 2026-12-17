@@ -425,6 +425,11 @@
       }
 
       sorted.forEach((post) => {
+        // Пропускаємо повністю порожні картки
+        if (!post.text && (!post.links || !post.links.length) && (!post.media || !post.media.length)) {
+          return;
+        }
+
         const card = document.createElement("article");
         card.className = "news-card";
 
@@ -492,14 +497,14 @@
           body.appendChild(linksDiv);
         }
 
-        // Фотоколаж (до 4 фото)
+        // Фотоколаж (до 4 фото, шлях images/posts/)
         if (post.media && post.media.length) {
           const shown = post.media.slice(0, 4);
           const mediaDiv = document.createElement("div");
           mediaDiv.className = `post-media count-${shown.length}`;
           shown.forEach((src) => {
             const img = document.createElement("img");
-            img.src = src;
+            img.src = src.replace(/^img\/posts\//, "images/posts/");
             img.loading = "lazy";
             img.alt = "Фото допису";
             img.onerror = () => img.remove();
