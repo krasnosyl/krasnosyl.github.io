@@ -598,6 +598,8 @@
           }
         }
 
+        // Відфільтровуємо відео (.mp4 тощо), залишаємо тільки фото
+        const imagesOnly = (post.media || []).filter((src) => !/\.(mp4|mov|webm|avi)$/i.test(src));
         let hasVisual = false;
 
         if (post.links && post.links.length) {
@@ -607,7 +609,7 @@
 
           post.links.forEach((url) => {
             const ytId = getYouTubeId(url);
-            if (ytId && !ytAdded && (!post.media || !post.media.length)) {
+            if (ytId && !ytAdded && !imagesOnly.length) {
               ytAdded = true;
               hasVisual = true;
               const thumbLink = document.createElement("a");
@@ -632,9 +634,9 @@
           body.appendChild(linksDiv);
         }
 
-        if (post.media && post.media.length) {
+        if (imagesOnly.length) {
           hasVisual = true;
-          const shown = post.media.slice(0, 4);
+          const shown = imagesOnly.slice(0, 4);
           const mediaDiv = document.createElement("div");
           mediaDiv.className = `post-media count-${shown.length}`;
           shown.forEach((src) => {
@@ -642,13 +644,16 @@
             img.src = src.replace(/^img\/posts\//, "images/posts/");
             img.loading = "lazy";
             img.alt = "Фото допису";
-            img.onerror = () => img.remove();
+            img.onerror = () => {
+              img.onerror = null;
+              img.src = "images/news-placeholder.jpg";
+            };
             mediaDiv.appendChild(img);
           });
           body.appendChild(mediaDiv);
         }
 
-        // Якщо немає ні фото, ні YouTube-прев'ю — ставимо заглушку
+        // Якщо немає ні фото, ні YouTube-прев'ю (наприклад, лише .mp4 або текст) — ставимо заглушку
         if (!hasVisual) {
           const mediaDiv = document.createElement("div");
           mediaDiv.className = "post-media count-1";
