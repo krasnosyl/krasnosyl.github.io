@@ -598,6 +598,8 @@
           }
         }
 
+        let hasVisual = false;
+
         if (post.links && post.links.length) {
           const linksDiv = document.createElement("div");
           linksDiv.className = "post-links";
@@ -607,6 +609,7 @@
             const ytId = getYouTubeId(url);
             if (ytId && !ytAdded && (!post.media || !post.media.length)) {
               ytAdded = true;
+              hasVisual = true;
               const thumbLink = document.createElement("a");
               thumbLink.className = "yt-thumb";
               thumbLink.href = url;
@@ -630,6 +633,7 @@
         }
 
         if (post.media && post.media.length) {
+          hasVisual = true;
           const shown = post.media.slice(0, 4);
           const mediaDiv = document.createElement("div");
           mediaDiv.className = `post-media count-${shown.length}`;
@@ -644,6 +648,14 @@
           body.appendChild(mediaDiv);
         }
 
+        // Якщо немає ні фото, ні YouTube-прев'ю — ставимо заглушку
+        if (!hasVisual) {
+          const mediaDiv = document.createElement("div");
+          mediaDiv.className = "post-media count-1";
+          mediaDiv.innerHTML = `<img src="images/news-placeholder.jpg" loading="lazy" alt="Новина Красносільського ліцею">`;
+          body.appendChild(mediaDiv);
+        }
+
         card.appendChild(body);
         newsGrid.appendChild(card);
       });
@@ -653,3 +665,4 @@
   </script>
 </body>
 </html>
+```[cite: 8]
