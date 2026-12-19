@@ -337,7 +337,8 @@
         }, { passive: true });
       }
 
-      // Автоматичне завантаження 3 останніх новин у праву колонку з data/index.json
+      const VIDEO_REGEX = /\.(mp4|mov|webm|avi)$/i;
+
       function getYouTubeId(url) {
         const match = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
         return match ? match[1] : null;
@@ -365,8 +366,15 @@
           if (!postsRes.ok) return;
 
           const posts = await postsRes.json();
+
+          // Лише новини з реальними фото (без .mp4) або YouTube-прев'ю
           const valid = posts
-            .filter(p => p.text || (p.media && p.media.length) || (p.links && p.links.length))
+            .sort((a, b) => (b.id || 0) - (a.id || 0))
+            .filter(p => {
+              const images = (p.media || []).filter(src => !VIDEO_REGEX.test(src));
+              const hasYt = (p.links || []).some(url => !!getYouTubeId(url));
+              return images.length > 0 || hasYt;
+            })
             .slice(0, 3);
 
           if (!valid.length) return;
@@ -377,10 +385,12 @@
             item.className = 'sidebar-news-item';
             item.href = 'news.html';
 
-            if (post.media && post.media.length) {
+            const images = (post.media || []).filter(src => !VIDEO_REGEX.test(src));
+
+            if (images.length) {
               const img = document.createElement('img');
               img.className = 'sidebar-news-thumb';
-              img.src = post.media[0].replace(/^img\/posts\//, 'images/posts/');
+              img.src = images[0].replace(/^img\/posts\//, 'images/posts/');
               img.loading = 'lazy';
               img.alt = 'Фото новини';
               img.onerror = () => img.remove();
@@ -423,3 +433,4 @@
   </script>
 </body>
 </html>
+```[cite: 10]
