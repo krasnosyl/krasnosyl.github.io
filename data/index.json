@@ -1,11 +1,11 @@
 {
-  "total_posts": 2771,
+  "total_posts": 2777,
   "years": {
     "2026": {
-      "total": 382,
+      "total": 388,
       "months": {
         "12": {
-          "count": 38,
+          "count": 44,
           "file": "data/2026/12.json"
         },
         "11": {
